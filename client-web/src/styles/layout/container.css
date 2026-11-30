@@ -1,0 +1,73 @@
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#__next,
+body > div:first-child {
+  height: 100%;
+  width: 100%;
+}
+
+.app-shell {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-shell.screen-setup,
+.app-shell.screen-history,
+.app-shell.screen-game,
+.app-shell.screen-achievements,
+.app-shell.screen-account,
+.app-shell.change-password-screen {
+  max-width: 600px;
+  height: 100%;
+  background: var(--color-bg);
+}
+
+.screen {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen.has-ptr,
+.screen.home-screen,
+.screen.history-screen,
+.account-screen,
+.achievements-screen {
+  overflow-y: hidden !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.screen-inner {
+  padding: 16px;
+}
+
+.home-screen,
+.history-screen,
+.history-detail-screen,
+.score-entry-screen {
+  background: var(--color-bg);
+  font-family: var(--font-main);
+}
+
+.home-screen,
+.history-screen,
+.history-detail-screen {
+  padding-bottom: 72px;
+}

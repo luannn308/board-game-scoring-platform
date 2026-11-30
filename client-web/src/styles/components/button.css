@@ -1,0 +1,289 @@
+.btn,
+.score-back-btn,
+.score-menu-btn,
+.score-close-btn,
+.setup-back-btn,
+.setup-circle-btn,
+.picker-close-btn,
+.filter-button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn,
+.score-back-btn,
+.score-menu-btn,
+.score-close-btn,
+.setup-back-btn,
+.setup-circle-btn,
+.picker-close-btn {
+  border-radius: var(--radius-round);
+}
+
+.score-back-btn,
+.score-menu-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.score-back-btn {
+  background: var(--color-card);
+  color: var(--color-brand);
+}
+
+.score-menu-btn {
+  justify-self: end;
+  background: transparent;
+  color: var(--color-card);
+}
+
+.score-back-btn svg,
+.score-menu-btn svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.score-back-btn svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+.score-menu-btn svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.score-close-btn,
+.setup-back-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.score-close-btn,
+.picker-close-btn {
+  justify-self: end;
+}
+
+.score-close-btn svg,
+.picker-close-btn svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.setup-back-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.setup-circle-btn {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  color: var(--color-white);
+  background-color: transparent;
+}
+
+.setup-circle-btn.add {
+  background: var(--color-success);
+}
+
+.setup-circle-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.btn-primary,
+.score-save-btn,
+.setup-start-btn,
+.player-picker-submit {
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-primary {
+  width: 100%;
+  border-radius: 14px;
+  padding: var(--space-4) var(--space-lg, 18px);
+  background: linear-gradient(180deg, #3f9361, #2f7d4c);
+  color: #fff8ec;
+  font-size: 20px;
+  box-shadow: 0 10px 18px rgba(47, 125, 76, 0.22);
+}
+
+.secondary-mini {
+  padding: 0 var(--space-4);
+  border: 1px solid #dbc7ae;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fffef8, var(--color-action-soft));
+  color: var(--color-action-text);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ==========================================
+   Custom Button Component Styles
+   ========================================== */
+
+.btn-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  outline: none;
+  box-sizing: border-box;
+  /* Kích thước tiêu chuẩn cố định */
+  height: 48px;
+  padding: 14px var(--space-6, 32px);
+  font-size: 18px;
+  border-radius: var(--radius-md, 12px);
+}
+
+.btn-custom:focus-visible {
+  outline: 2px solid var(--color-brand-200);
+  outline-offset: 2px;
+}
+
+/* Variant: Primary */
+.btn-custom.variant-primary {
+  background-color: var(--color-brand-600);
+  color: var(--color-gray-white);
+  box-shadow: 0 2px 4px rgba(96, 66, 41, 0.1);
+}
+
+.btn-custom.variant-primary:active:not(:disabled) {
+  transform: scale(0.98);
+  background-color: var(--color-brand-700);
+}
+
+/* Variant: Secondary */
+.btn-custom.variant-secondary {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-700);
+}
+
+.btn-custom.variant-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+  background-color: var(--color-brand-150);
+}
+
+/* Variant: Outline */
+.btn-custom.variant-outline {
+  background-color: var(--color-gray-white);
+  border-color: var(--color-gray-12);
+  color: var(--color-gray-80);
+}
+
+.btn-custom.variant-outline:active:not(:disabled) {
+  transform: scale(0.98);
+  background-color: var(--color-gray-2);
+}
+
+/* Variant: Ghost */
+.btn-custom.variant-ghost {
+  background-color: transparent;
+  color: var(--color-brand-700);
+  padding-left: var(--space-2, 8px);
+  padding-right: var(--space-2, 8px);
+}
+
+.btn-custom.variant-ghost:active:not(:disabled) {
+  transform: scale(0.98);
+  background-color: var(--color-brand-50);
+}
+
+/* Variant: Danger */
+.btn-custom.variant-danger {
+  background-color: var(--color-sys-danger);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.btn-custom.variant-danger:active:not(:disabled) {
+  transform: scale(0.98);
+  background-color: var(--color-danger);
+}
+
+.btn-custom.variant-danger:disabled {
+  background-color: var(--color-brand-100);
+  color: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+/* Disabled State */
+.btn-custom:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-custom.variant-primary:disabled {
+  background-color: var(--color-brand-100);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: none;
+}
+
+.btn-custom.variant-secondary:disabled {
+  background-color: var(--color-brand-50);
+  color: var(--color-brand-200);
+}
+
+.btn-custom.variant-outline:disabled {
+  background-color: var(--color-gray-white);
+  border-color: var(--color-gray-4);
+  color: var(--color-gray-20);
+}
+
+.btn-custom.variant-ghost:disabled {
+  background-color: transparent;
+  color: var(--color-gray-20);
+}
+
+/* Ép màu của custom-icon bên trong button disabled tuân theo màu text currentColor */
+.btn-custom:disabled .custom-icon {
+  background-color: currentColor !important;
+}
+
+
+/* Icon Wrappers */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-icon-left {
+  margin-right: 2px;
+}
+
+.btn-icon-right {
+  margin-left: 2px;
+}

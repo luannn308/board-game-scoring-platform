@@ -1,0 +1,108 @@
+:root {
+  /* colors */
+  --color-bg: #f2e6dc;
+  --color-bg-strong: #eee4da;
+  --color-card: #fffaf7;
+  --color-card-soft: #fff9f5;
+  --color-text: #38322e;
+  --color-heading: #050505;
+  --color-text-strong: #333;
+  --color-subtext: #70655c;
+  --color-muted: #a3988f;
+  --color-border: #e8bd94;
+  --color-border-control: #d8c9b7;
+  --color-border-focus: #f2bc95;
+  --color-border-soft: #e3e0dd;
+  --color-border-light: #f9cfb2;
+  --color-border-extra-light: #fde4d2;
+  --color-brand: #93653f;
+  --color-brand-dark: #7f5635;
+  --color-accent: #f1a625;
+  --color-success: #4caf67;
+  --color-danger: #bb6250;
+  --color-danger-strong: #ff666b;
+  --color-action-soft: #efe4cf;
+  --color-action-text: #7e5b38;
+  --color-white: #fff;
+
+  /* --- New Color Tokens --- */
+  /* Brand/Primary Colors */
+  --color-brand-50: #FFF9F5;
+  --color-brand-100: #FDE4D2;
+  --color-brand-150: #F9CFB2;
+  --color-brand-200: #F2BC95;
+  --color-brand-300: #E8A97B;
+  --color-brand-400: #DB9763;
+  --color-brand-500: #CC854E;
+  --color-brand-550: #B57440;
+  --color-brand-600: #93653F;
+  --color-brand-700: #604229;
+
+  /* Grayscale */
+  --color-gray-white: #FFFFFF;
+  --color-gray-2: #F9F8F7;
+  --color-gray-4: #F6F5F4;
+  --color-gray-8: #EDEBE9;
+  --color-gray-12: #E3E0DD;
+  --color-gray-20: #D1CBC7;
+  --color-gray-40: #A3988F;
+  --color-gray-60: #70655C;
+  --color-gray-80: #38322E;
+  --color-gray-black: #000000;
+
+  /* System Semantic Colors */
+  --color-page-bg: #F2E6DC;
+  --color-sys-danger: #FF6B6B;
+  --color-sys-success: #50B46C;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 38px;
+
+  /* radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* effects */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-nav: 0 -4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-sticky: 2px 0 2px rgba(0, 0, 0, 0.11);
+  --shadow-filter-panel: 0px 2px 16px 0px #0000000D;
+
+  /* typography */
+  --font-main: var(--font-barlow), 'Barlow', Arial, sans-serif;
+  --font-display: var(--font-main);
+  --font-ui: var(--font-main);
+  --font-mono: Georgia, serif;
+
+  /* legacy aliases */
+  --bg: var(--color-bg);
+  --paper: var(--color-card);
+  --paper-strong: var(--color-card);
+  --header: var(--color-brand);
+  --header-dark: var(--color-brand-dark);
+  --ink: var(--color-text);
+  --ink-soft: var(--color-subtext);
+  --line: rgba(113, 79, 44, 0.18);
+  --accent: #2f7d4c;
+  --accent-soft: #e8f1df;
+  --danger: var(--color-danger);
+  --gold: #dcae3a;
+  --shadow: var(--shadow-card);
+  --r: var(--radius-xl);
+  --rs: var(--radius-md);
+}
+
+.theme-light {
+  --bg: #f7efde;
+}

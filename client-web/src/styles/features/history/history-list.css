@@ -1,0 +1,86 @@
+.history-screen {
+  background: var(--color-bg);
+}
+
+.history-phone-header {
+  height: 56px;
+  background: var(--color-brand);
+  color: var(--color-white);
+}
+
+.history-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) 24px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.history-winner-line {
+  color: var(--color-subtext);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.history-winner-line img {
+  display: block;
+  top: 1px;
+  position: relative;
+}
+
+.history-winner-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.history-winner-line span:first-child {
+  width: 24px;
+  color: var(--color-accent);
+  font-size: 24px;
+  line-height: 14px;
+}
+
+.history-winner-line strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.history-game-name {
+  margin-top: var(--space-1);
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.history-empty-state h2 {
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.history-empty-state p {
+  color: var(--color-subtext);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.history-empty-btn,
+.history-clear-btn {
+  margin: 0;
+}

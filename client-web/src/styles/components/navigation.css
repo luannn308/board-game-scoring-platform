@@ -1,0 +1,253 @@
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 20;
+  width: min(430px, 100vw);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: var(--color-white);
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 28px rgba(93, 65, 40, 0.14);
+  touch-action: manipulation;
+}
+
+.bottom-nav::before {
+  content: none;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.58);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 6px 8px 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+
+.bottom-nav-item:active {
+  transform: translateY(1px);
+}
+
+.bottom-nav-item span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.bottom-nav-item svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.bottom-nav-item.active {
+  background: transparent;
+  color: var(--color-brand);
+}
+
+.app-shell.screen-setup .bottom-nav,
+.app-shell.screen-history .bottom-nav,
+.app-shell.screen-achievements .bottom-nav,
+.app-shell.screen-account .bottom-nav {
+  width: min(600px, 100vw);
+  height: calc(56px + env(safe-area-inset-bottom));
+  padding: 0 0 env(safe-area-inset-bottom);
+  background: var(--color-white);
+  box-shadow: var(--shadow-nav);
+}
+
+.app-shell.screen-setup .bottom-nav::before,
+.app-shell.screen-history .bottom-nav::before,
+.app-shell.screen-achievements .bottom-nav::before,
+.app-shell.screen-account .bottom-nav::before {
+  top: 0;
+  width: 25%;
+  height: 2px;
+  transform: none;
+  opacity: 0;
+}
+
+.app-shell.screen-setup .bottom-nav::before {
+  left: 0;
+}
+
+.app-shell.screen-history .bottom-nav::before {
+  left: 25%;
+}
+
+.app-shell.screen-setup .bottom-nav-item,
+.app-shell.screen-history .bottom-nav-item,
+.app-shell.screen-achievements .bottom-nav-item,
+.app-shell.screen-account .bottom-nav-item {
+  height: 56px;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  color: var(--color-subtext);
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.app-shell.screen-setup .bottom-nav-item span,
+.app-shell.screen-history .bottom-nav-item span,
+.app-shell.screen-achievements .bottom-nav-item span,
+.app-shell.screen-account .bottom-nav-item span {
+  width: 24px;
+  height: 24px;
+}
+
+.app-shell.screen-setup .bottom-nav-item svg,
+.app-shell.screen-history .bottom-nav-item svg,
+.app-shell.screen-achievements .bottom-nav-item svg,
+.app-shell.screen-account .bottom-nav-item svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+
+.app-shell.screen-setup .bottom-nav-item.active,
+.app-shell.screen-history .bottom-nav-item.active,
+.app-shell.screen-achievements .bottom-nav-item.active,
+.app-shell.screen-account .bottom-nav-item.active {
+  color: var(--color-brand);
+}
+
+.bottom-nav-active-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--color-brand);
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+/* Standalone PWA Mode (Add to Home Screen) style adjustments */
+@media (display-mode: standalone) {
+  .bottom-nav {
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .app-shell.screen-setup .bottom-nav,
+  .app-shell.screen-history .bottom-nav,
+  .app-shell.screen-achievements .bottom-nav,
+  .app-shell.screen-account .bottom-nav {
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Fallback & Test Mode with .is-standalone class */
+.is-standalone .bottom-nav,
+.is-standalone .app-shell.screen-setup .bottom-nav,
+.is-standalone .app-shell.screen-history .bottom-nav,
+.is-standalone .app-shell.screen-achievements .bottom-nav,
+.is-standalone .app-shell.screen-account .bottom-nav {
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iOS Install Prompt styles */
+.ios-install-prompt {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(390px, 92vw);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border-focus);
+  box-shadow: 0 8px 30px rgba(93, 65, 40, 0.2);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  z-index: 1000;
+  animation: iosPromptSlideUp 0.3s ease-out;
+}
+
+@keyframes iosPromptSlideUp {
+  from {
+    transform: translate(-50%, 100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.ios-install-prompt-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ios-install-prompt-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.ios-install-prompt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-brand-100);
+  border-radius: var(--radius-xs);
+  padding: 2px 4px;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+.ios-install-prompt-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-brand);
+  fill: none;
+  stroke-width: 2.2;
+}
+
+.ios-install-prompt-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ios-install-prompt-btn-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--color-brand);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-install-prompt-btn-dismiss:active {
+  background-color: var(--color-brand-100);
+}
