@@ -8,6 +8,31 @@ A full-stack, mobile-first **Multi-Tenant SaaS** platform for board game clubs t
 
 ---
 
+## Mobile PWA Preview (`client-web`)
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/01-home.png" alt="Club Game Catalog" width="200" /><br />
+      <sub><b>1. Club Game Catalog</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/02-history.png" alt="Match History" width="200" /><br />
+      <sub><b>2. Match History</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/03-match-detail.png" alt="Match Detail, Photos & Comments" width="200" /><br />
+      <sub><b>3. Detail, R2 Photos & Comments</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/04-scoring.png" alt="Dynamic Multi-Column Scoring Engine" width="200" /><br />
+      <sub><b>4. Multi-Column Score Grid</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Table of Contents
 
 - [1. System Architecture](#1-system-architecture)
