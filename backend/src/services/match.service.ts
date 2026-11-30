@@ -5,7 +5,7 @@ import MatchComment from "../models/MatchComment";
 import BoardGame from "../models/BoardGame";
 import User from "../models/User";
 import Group from "../models/Group";
-import { removeAccents } from "../utils/string";
+import { escapeRegex, removeAccents } from "../utils/string";
 import { cache } from "../utils/cache";
 import { addJob } from "./job.service";
 import { 
@@ -613,11 +613,12 @@ export const getMatchesLogic = async (params: {
         if (end_date) filter.play_date.$lte = new Date(end_date);
     }
 
-    if (search) {
-        const searchNormalized = removeAccents(search);
+    if (typeof search === "string" && search.trim()) {
+        const trimmedSearch = search.trim();
+        const searchNormalized = removeAccents(trimmedSearch);
         filter.$or = [
-            { description: { $regex: search, $options: "i" } },
-            { description_search: { $regex: searchNormalized, $options: "i" } },
+            { description: { $regex: escapeRegex(trimmedSearch), $options: "i" } },
+            { description_search: { $regex: escapeRegex(searchNormalized), $options: "i" } },
         ];
     }
 
@@ -728,11 +729,12 @@ export const getMatchesPaginatedLogic = async (
         if (end_date) filter.play_date.$lte = new Date(end_date);
     }
 
-    if (search) {
-        const searchNormalized = removeAccents(search);
+    if (typeof search === "string" && search.trim()) {
+        const trimmedSearch = search.trim();
+        const searchNormalized = removeAccents(trimmedSearch);
         filter.$or = [
-            { description: { $regex: search, $options: "i" } },
-            { description_search: { $regex: searchNormalized, $options: "i" } },
+            { description: { $regex: escapeRegex(trimmedSearch), $options: "i" } },
+            { description_search: { $regex: escapeRegex(searchNormalized), $options: "i" } },
         ];
     }
 

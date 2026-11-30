@@ -179,36 +179,6 @@ async function requestFormData(path, formData, options = {}, retries = 2) {
   }
 }
 
-function slugify(value) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-function emailForPlayer(name) {
-  return `${slugify(name) || 'player'}@scorekeeper.local`
-}
-
-export async function syncUserByName(name) {
-  const payload = await request('/users/sync', {
-    method: 'POST',
-    body: JSON.stringify({
-      email: emailForPlayer(name),
-      name,
-    }),
-  })
-  const user = unwrapEntity(payload, ['user'])
-
-  return {
-    ...user,
-    id: getEntityId(user),
-  }
-}
-
 export async function login({ email, password }) {
   const payload = await request('/auth/login', {
     method: 'POST',

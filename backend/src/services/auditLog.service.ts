@@ -1,5 +1,6 @@
 import AuditLog from "../models/AuditLog";
 import { formatPagination } from "../utils/pagination";
+import { escapeRegex } from "../utils/string";
 
 export interface AuditLogFilter {
   actor?: string;
@@ -17,8 +18,8 @@ export const getAuditLogsLogic = async (filters: AuditLogFilter) => {
 
   const query: any = {};
 
-  if (actor) {
-    query.actor_name = { $regex: actor, $options: "i" };
+  if (typeof actor === "string" && actor.trim()) {
+    query.actor_name = { $regex: escapeRegex(actor.trim()), $options: "i" };
   }
 
   if (action) {

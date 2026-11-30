@@ -8,7 +8,7 @@ import { cache } from "../utils/cache";
 import { formatPagination } from "../utils/pagination";
 import { createAuditLog, AuditContext } from "../utils/auditLogger";
 import { _updateBoardGameStats } from "./stats.service";
-import { toSnakeKey, toUrlSlug } from "../utils/string";
+import { escapeRegex, toSnakeKey, toUrlSlug } from "../utils/string";
 
 const CACHE_PREFIX = "board-games:";
 const PUBLIC_CACHE_PREFIX = "public-games:";
@@ -116,8 +116,8 @@ export const getAllBoardGamesLogic = async (filters: any = {}) => {
         query.approval_status = { $nin: ["PENDING", "REJECTED"] };
     }
 
-    if (search) {
-        query.name = { $regex: search, $options: "i" };
+    if (typeof search === "string" && search.trim()) {
+        query.name = { $regex: escapeRegex(search.trim()), $options: "i" };
     }
 
     if (playerCount) {
@@ -910,8 +910,8 @@ export const getBoardGamesPaginatedLogic = async (filters: any = {}, options: { 
         query.approval_status = approvalStatus;
     }
 
-    if (search) {
-        query.name = { $regex: search, $options: "i" };
+    if (typeof search === "string" && search.trim()) {
+        query.name = { $regex: escapeRegex(search.trim()), $options: "i" };
     }
 
     if (playerCount) {

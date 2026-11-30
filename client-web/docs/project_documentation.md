@@ -101,7 +101,7 @@ Quản lý trạng thái của ván đấu đang thiết lập hoặc đang di�
     *   `selectGame(game)`: Khởi tạo thông tin game được chọn, reset các cột điểm `categories` phù hợp.
     *   `addPlayer(name, apiUserId, avatar)`: Thêm người chơi mới vào ván đấu cục bộ và tạo cấu trúc dòng điểm tương ứng.
     *   `publishScores(scoreRows, description)`:
-        1. Đồng bộ hóa những người chơi tự nhập (chưa có `apiUserId`) lên database thông qua API `/users/sync` (sử dụng tên làm định danh, tự động tạo email ảo `<slugify(name)>@scorekeeper.local`).
+        1. Xác thực danh sách người chơi đều đã có `apiUserId` hợp lệ từ danh sách thành viên.
         2. Đảm bảo game tồn tại trên server thông qua `ensureBoardGame`.
         3. Tạo ván đấu mới thông qua `createMatch`.
         4. Cập nhật kết quả điểm số (`playerScores` hoặc `winnerIds` tùy theo `scoringType`) qua `updateMatchScores`.

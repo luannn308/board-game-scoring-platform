@@ -13,6 +13,7 @@ import MatchPlayer from '../models/MatchPlayer';
 import { cache } from '../utils/cache';
 import { createAuditLog, AuditContext } from '../utils/auditLogger';
 import { ensureUniqueBoardGameSlug } from './boardGame.service';
+import { escapeRegex } from '../utils/string';
 
 export interface CreateGroupDTO {
   name: string;
@@ -1147,8 +1148,8 @@ export const getAllGroupsForAdminLogic = async (
 
   const query: any = {};
 
-  if (filters.search && filters.search.trim()) {
-    const searchRegex = new RegExp(filters.search.trim(), 'i');
+  if (typeof filters.search === 'string' && filters.search.trim()) {
+    const searchRegex = new RegExp(escapeRegex(filters.search.trim()), 'i');
     query.$or = [{ name: searchRegex }, { slug: searchRegex }];
   }
 

@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import {
-    syncUser,
     getUser,
     getUsers,
     getAllUsers,
@@ -18,8 +17,6 @@ import { checkPermission } from '../../middlewares/permission.middleware';
 import { requireGroupContext } from '../../middlewares/group.middleware';
 
 const router = Router();
-
-router.post('/sync', requireGroupContext, syncUser);
 
 router.get('/me', protect, getCurrentUser);
 router.post('/me', protect, updateMyProfile);

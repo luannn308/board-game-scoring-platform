@@ -33,27 +33,15 @@ curl -X GET http://localhost:4000/api/v1/health
 
 ## 2. Phân hệ USER (Người chơi)
 
-### 2.1. Đồng bộ / Tạo mới User (từ NextAuth)
+### 2.1. Lấy thông tin & Thống kê của User
 
-```bash
-curl -X POST http://localhost:4000/api/v1/users/sync \
--H "Content-Type: application/json" \
--d '{
-  "email": "nguoichoi1@gmail.com",
-  "name": "Người chơi 1",
-  "avatar_url": "https://drive.google.com/..."
-}'
-```
-
-### 2.2. Lấy thông tin & Thống kê của User
-
-_(Thay `<USER_ID>` bằng `_id` lấy được từ lệnh trên)_
+_(Thay `<USER_ID>` bằng `_id` người dùng hợp lệ)_
 
 ```bash
 curl -X GET http://localhost:4000/api/v1/users/<USER_ID>
 ```
 
-### 2.3. Lấy danh sách toàn bộ Người chơi (Players)
+### 2.2. Lấy danh sách toàn bộ Người chơi (Players)
 
 ```bash
 curl -X GET http://localhost:4000/api/v1/users

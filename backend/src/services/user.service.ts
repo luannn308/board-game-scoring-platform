@@ -8,60 +8,9 @@ import { cache } from "../utils/cache";
 import bcrypt from "bcryptjs";
 import { formatPagination } from "../utils/pagination";
 import { createAuditLog, AuditContext } from "../utils/auditLogger";
+import { escapeRegex } from "../utils/string";
 
 const CACHE_PREFIX = "users:";
-
-export const syncUserLogic = async (email: string, name: string, avatar_url: string, context?: AuditContext) => {
-    let user = await User.findOne({ email });
-    let shouldInvalidateCache = false;
-    let beforeLogData = null;
-    let isNew = false;
-
-    if (!user) {
-        isNew = true;
-        user = new User({
-            email,
-            name,
-            avatar_url: avatar_url,
-            role: "USER",
-        });
-        await user.save();
-        shouldInvalidateCache = true;
-        emailService.sendWelcomeEmail(user).catch((err) => console.error("Lỗi khi gửi email chào mừng (sync):", err));
-    } else {
-        beforeLogData = user.toObject();
-        let isUpdated = false;
-        if (name && user.name !== name) {
-            user.name = name;
-            isUpdated = true;
-        }
-        if (avatar_url && user.avatar_url !== avatar_url) {
-            user.avatar_url = avatar_url;
-            isUpdated = true;
-        }
-        if (isUpdated) {
-            await user.save();
-            shouldInvalidateCache = true;
-        }
-    }
-
-    if (shouldInvalidateCache) {
-        cache.delPrefix(CACHE_PREFIX);
-        
-        // Ghi audit log bất đồng bộ
-        createAuditLog({
-            context,
-            action: isNew ? "CREATE" : "UPDATE",
-            resource: "USER",
-            resourceId: user._id as mongoose.Types.ObjectId,
-            summary: `Đồng bộ tài khoản người dùng: ${user.name}`,
-            before: beforeLogData,
-            after: user.toObject()
-        });
-    }
-
-    return user;
-};
 
 export const getUserByIdLogic = async (id: string) => {
     const user = await User.findById(id);
@@ -447,10 +396,11 @@ export const getUserMatchesLogic = async (
 
 export const getUsersLogic = async (filter: any = {}, limit?: number, search?: string, sortBy: string = 'recent') => {
     const query = { ...filter };
-    if (search) {
+    if (typeof search === "string" && search.trim()) {
+        const escapedSearch = escapeRegex(search.trim());
         query.$or = [
-            { name: { $regex: search, $options: "i" } },
-            { email: { $regex: search, $options: "i" } }
+            { name: { $regex: escapedSearch, $options: "i" } },
+            { email: { $regex: escapedSearch, $options: "i" } }
         ];
     }
 
@@ -503,10 +453,11 @@ export const getUsersPaginatedLogic = async (filters: any = {}, options: { page?
     const { search, sortBy = 'recent' } = filters;
     const query: any = {};
 
-    if (search) {
+    if (typeof search === "string" && search.trim()) {
+        const escapedSearch = escapeRegex(search.trim());
         query.$or = [
-            { name: { $regex: search, $options: "i" } },
-            { email: { $regex: search, $options: "i" } }
+            { name: { $regex: escapedSearch, $options: "i" } },
+            { email: { $regex: escapedSearch, $options: "i" } }
         ];
     }
 
@@ -532,11 +483,19 @@ export const getUsersPaginatedLogic = async (filters: any = {}, options: { page?
 };
 
 export const createUserLogic = async (userData: Partial<IUser>, context?: AuditContext) => {
+    if (userData.email !== undefined && typeof userData.email !== "string") {
+        throw new Error("Email không hợp lệ");
+    }
+    if (userData.password !== undefined && typeof userData.password !== "string") {
+        throw new Error("Mật khẩu không hợp lệ");
+    }
+
     const password = userData.password || "123@Abc";
+    const normalizedEmail = userData.email ? userData.email.trim() : undefined;
     
     // Kiểm tra email đã tồn tại chưa
-    if (userData.email) {
-        const existingUser = await User.findOne({ email: userData.email });
+    if (normalizedEmail) {
+        const existingUser = await User.findOne({ email: normalizedEmail });
         if (existingUser) {
             throw new Error("Email đã được sử dụng");
         }
@@ -548,6 +507,7 @@ export const createUserLogic = async (userData: Partial<IUser>, context?: AuditC
 
     const user = new User({
         ...userData,
+        ...(normalizedEmail ? { email: normalizedEmail } : {}),
         password: hashedPassword
     });
     
@@ -579,7 +539,14 @@ export const updateUserLogic = async (id: string, userData: Partial<IUser>, cont
     }
     const beforeLogData = existingUser.toObject();
 
-    const user = await User.findByIdAndUpdate(id, { $set: userData }, { new: true, runValidators: true });
+    const safeUpdate: Partial<IUser> = {};
+    if (typeof userData.name === "string") safeUpdate.name = userData.name;
+    if (typeof userData.email === "string") safeUpdate.email = userData.email.trim();
+    if (typeof userData.avatar_url === "string") safeUpdate.avatar_url = userData.avatar_url;
+    if (userData.role === "ADMIN" || userData.role === "USER") safeUpdate.role = userData.role;
+    if (userData.permissions && typeof userData.permissions === "object") safeUpdate.permissions = userData.permissions;
+
+    const user = await User.findByIdAndUpdate(id, { $set: safeUpdate }, { new: true, runValidators: true }).select("-password");
     if (!user) {
         throw new Error("User not found");
     }
@@ -610,22 +577,28 @@ export const updateUserProfileLogic = async (userId: string, updateData: { name?
     const beforeLogData = user.toObject();
 
     // Nếu thay đổi email, cần kiểm tra xem email mới đã được dùng bởi user khác chưa
-    if (updateData.email && updateData.email !== user.email) {
-        const existingUser = await User.findOne({ email: updateData.email });
-        if (existingUser) {
-            throw new Error("Email đã được sử dụng bởi tài khoản khác");
+    if (updateData.email !== undefined) {
+        if (typeof updateData.email !== "string") {
+            throw new Error("Email không hợp lệ");
         }
-        user.email = updateData.email;
+        const normalizedEmail = updateData.email.trim();
+        if (normalizedEmail && normalizedEmail !== user.email) {
+            const existingUser = await User.findOne({ email: normalizedEmail });
+            if (existingUser) {
+                throw new Error("Email đã được sử dụng bởi tài khoản khác");
+            }
+            user.email = normalizedEmail;
+        }
     }
 
     const memberSyncFields: Record<string, any> = {};
 
-    if (updateData.name && updateData.name.trim()) {
+    if (typeof updateData.name === "string" && updateData.name.trim()) {
         user.name = updateData.name.trim();
         memberSyncFields.display_name = user.name;
     }
 
-    if (updateData.avatar_url !== undefined) {
+    if (typeof updateData.avatar_url === "string") {
         user.avatar_url = updateData.avatar_url;
         memberSyncFields.avatar_url = user.avatar_url;
     }

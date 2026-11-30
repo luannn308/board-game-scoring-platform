@@ -68,8 +68,17 @@ class AuthService {
    * Đăng nhập
    */
   async login(email: string, password: string): Promise<{ user: IUser; token: string }> {
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      throw new Error('Email hoặc mật khẩu không đúng');
+    }
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      throw new Error('Email hoặc mật khẩu không đúng');
+    }
+
     // Tìm user theo email
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user || !user.password) {
       throw new Error('Email hoặc mật khẩu không đúng');
     }
@@ -109,6 +118,10 @@ class AuthService {
    * Đổi mật khẩu
    */
   async changePassword(userId: string, oldPass: string, newPass: string, context?: AuditContext): Promise<void> {
+    if (typeof oldPass !== 'string' || typeof newPass !== 'string') {
+      throw new Error('Mật khẩu không hợp lệ');
+    }
+
     const user = await User.findById(userId);
     if (!user || !user.password) {
       throw new Error('Không tìm thấy người dùng');
@@ -139,7 +152,12 @@ class AuthService {
    * Quên mật khẩu - Tạo pass random và gửi mail
    */
   async forgotPassword(email: string): Promise<void> {
-    const user = await User.findOne({ email });
+    if (typeof email !== 'string' || !email.trim()) {
+      throw new Error('Email không hợp lệ');
+    }
+
+    const normalizedEmail = email.trim();
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       throw new Error('Email không tồn tại trong hệ thống');
     }

@@ -256,11 +256,6 @@ Dùng để đăng nhập vào hệ thống Admin. Sau khi đăng nhập thành 
 - **Endpoint:** `GET /users/:id`
 - **Response:** Trả về thông tin cá nhân và thống kê (số trận thắng, tỷ lệ thắng).
 
-### 🔄 Đồng bộ/Tạo User (Google Drive Integration)
-
-- **Endpoint:** `POST /users/sync`
-- **Body:** `{ "name": "...", "email": "...", "avatar_url": "..." }`
-
 ### ✏️ Cập nhật Hồ sơ Cá nhân
 
 - **Endpoint:** `PATCH /users/me` (hoặc `POST /users/me`)

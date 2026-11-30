@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import path from 'path';
 import rateLimit from 'express-rate-limit';
 import v1Routes from './routes/v1';
+import { preventNoSqlInjection } from './middlewares/sanitize.middleware';
 
 const app: Application = express();
 
@@ -39,6 +40,7 @@ const authLimiter = rateLimit({
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
+app.use(preventNoSqlInjection);
 app.use(morgan('dev'));
 
 // Áp dụng Rate Limit

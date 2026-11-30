@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import {
-    syncUserLogic,
     getUserByIdLogic,
     getUsersLogic,
     createUserLogic,
@@ -21,21 +20,6 @@ export const getCurrentUser = async (req: any, res: Response) => {
     } catch (error: any) {
         const status = error.message === "User not found" ? 404 : 500;
         res.status(status).json({ success: false, message: error.message });
-    }
-};
-
-export const syncUser = async (req: Request, res: Response) => {
-    try {
-        const { email, name, avatar_url } = req.body;
-        if (!email) {
-            return res.status(400).json({ success: false, message: "Email is required" });
-        }
-
-        const context = extractAuditContext(req);
-        const user = await syncUserLogic(email, name, avatar_url, context);
-        res.status(200).json({ success: true, data: user });
-    } catch (error: any) {
-        res.status(500).json({ success: false, message: error.message });
     }
 };
 

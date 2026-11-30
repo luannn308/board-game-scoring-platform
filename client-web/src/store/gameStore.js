@@ -7,7 +7,6 @@ import {
   createMatch,
   createFullMatch,
   ensureBoardGame,
-  syncUserByName,
   updateMatchScores,
   uploadMatchImages,
 } from '../api/backendService'
@@ -266,11 +265,13 @@ export const useGameStore = create(
 
         set({ syncStatus: 'syncing' })
         try {
-          // 1. Đồng bộ người chơi (chỉ gọi API sync nếu player chưa có apiUserId)
-          const syncedUsers = await Promise.all(players.map(async (player) => {
-            if (player.apiUserId) return { id: player.apiUserId, name: player.name }
-            return syncUserByName(player.name)
-          }))
+          // 1. Xác thực danh sách người chơi đã có apiUserId
+          const syncedUsers = players.map((player) => {
+            if (!player.apiUserId) {
+              throw new Error(`Người chơi "${player.name}" chưa có mã định danh hợp lệ. Vui lòng chọn lại người chơi từ danh sách.`)
+            }
+            return { id: player.apiUserId, name: player.name }
+          })
 
           // 2. Sử dụng trực tiếp boardGameId sẵn có từ store, tránh query tải lại toàn bộ list game
           let effectiveBoardGameId = boardGameId

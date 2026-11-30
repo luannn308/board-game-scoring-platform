@@ -140,11 +140,6 @@ export const userService = {
         return response.data;
     },
 
-    syncUser: async (userData: { name: string; email: string; avatar_url?: string }) => {
-        const response = await apiClient.post("/users/sync", userData);
-        return response.data;
-    },
-
     createUser: async (userData: Partial<User>) => {
         const response = await apiClient.post("/users", userData);
         return response.data;

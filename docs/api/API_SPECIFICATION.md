@@ -4,14 +4,6 @@ Tài liệu này định nghĩa các API Endpoints cốt lõi giữa Frontend v�
 
 ## 1. Xác thực & Người dùng (Auth & Users)
 
-### 1.1. Đăng nhập / Lấy thông tin phiên
-*(Do sử dụng NextAuth, việc đăng nhập qua Google sẽ được xử lý ở tầng Next.js API Routes nội bộ `/api/auth/*`. Tuy nhiên Backend Node.js cần API để Sync dữ liệu user).*
-
-**`POST /api/v1/users/sync`**
-- **Mô tả:** Frontend (Next.js) gọi sau khi NextAuth đăng nhập Google thành công để đảm bảo User tồn tại trong DB MongoDB.
-- **Body:** `{ "email": "...", "name": "...", "avatar_url": "..." }`
-- **Response (200 OK):** Trả về đối tượng `User` từ Database (có chứa `_id` để Frontend lưu trữ).
-
 **`GET /api/v1/users/:id`**
 - **Mô tả:** Lấy thông tin chi tiết một user và thống kê (`stats`).
 
